@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GoBeacon lighthouse logo — use with fill="currentColor" or color CSS property -->
+<svg viewBox="0 0 60 76" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+  <!-- Beacon signal arcs (upward, concentric) -->
+  <path d="M 14 24 A 16 16 0 0 0 46 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.2"/>
+  <path d="M 19 24 A 11 11 0 0 0 41 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 24 24 A  6  6 0 0 0 36 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+  <!-- Beacon light core -->
+  <circle cx="30" cy="24" r="3.5"/>
+  <!-- Light room housing -->
+  <rect x="22" y="24" width="16" height="9" rx="1"/>
+  <!-- Tower body (tapered) -->
+  <polygon points="20,70 40,70 36,33 24,33"/>
+  <!-- Base platform -->
+  <rect x="12" y="70" width="36" height="6" rx="2"/>
+  <rect x="9"  y="73" width="42" height="3" rx="1.5" opacity="0.45"/>
+</svg>

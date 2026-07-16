@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoBeacon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ── Inline SVG symbols (reused across views) ─────────────────────────── -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- GoBeacon lighthouse mark -->
+    <symbol id="icon-lighthouse" viewBox="0 0 60 76">
+      <path d="M 14 24 A 16 16 0 0 0 46 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.2"/>
+      <path d="M 19 24 A 11 11 0 0 0 41 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+      <path d="M 24 24 A  6  6 0 0 0 36 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+      <circle cx="30" cy="24" r="3.5" fill="currentColor"/>
+      <rect x="22" y="24" width="16" height="9" rx="1" fill="currentColor"/>
+      <polygon points="20,70 40,70 36,33 24,33" fill="currentColor"/>
+      <rect x="12" y="70" width="36" height="6" rx="2" fill="currentColor"/>
+      <rect x="9"  y="73" width="42" height="3" rx="1.5" fill="currentColor" opacity="0.45"/>
+    </symbol>
+    <!-- NUL4UX identity mark -->
+    <symbol id="icon-nul4ux" viewBox="0 0 908.87 1080" fill="currentColor">
+      <path d="M31.95,875.03l306.42,122.77c10.1,4.05,13.69,16.6,7.07,25.24-14.45,18.85-38.04,42.17-72.36,52.13-37.83,10.99-88.36,2.82-119.28-20.28-5.23-3.91-15.85-12.73-33.12-20.25-17.33-7.54-29.04-8.41-38.83-10.71-28.39-6.67-59.43-29.83-73.47-60.86-12.87-28.44-8.48-56.93-2.79-75.46,3.42-11.11,15.57-16.91,26.37-12.59Z"/>
+      <path d="M667.86,66.49l24.75,52.77c.96,2.04,1.05,4.38.25,6.49-.8,2.11-2.42,3.8-4.49,4.71l-85.96,37.36,12.79,74.04c.63,3.66-1.24,7.29-4.58,8.92l-140.12,68.23c-1.18.58-2.43.85-3.67.85-2.67,0-5.27-1.27-6.88-3.58-2.36-3.38-1.9-7.97,1.09-10.81l91.8-87.39-18.26-83.91c-.96-4.41,1.77-8.78,6.16-9.87l83.95-20.92-36.67-72.28C527.47,10.02,461.1-1.13,391.07.09c-123.69,2.15-208.72,41.2-279.69,144.12C-19.46,333.95,3.73,575.84,22.95,796.13c2.26,25.9,20.14,47.74,45.07,55.11l275.63,81.43c30.75,9.09,63.68-6.21,76.03-35.8,4.46-10.68,9.77-19.28,16.29-21.91,24.84-10.02,83.56,6.3,111.51,8.27,1.14.08,2.12.1,3.23.17l16.7-11.23-63.09-59.2c-3.3-3.1-3.55-8.24-.56-11.62l56.86-64.36-33.48-107.99c-3.19,3.51-6.5,7.01-10.07,10.47-46.28,44.94-120.21,48.38-174.83,15.09-57.98-35.34-67.19-130.8-43.62-189.38,93.74-232.98,368.45-23.73,242.02,147.42l86.37,124.04c2.13,3.05,1.98,7.13-.35,10.02l-47.27,58.4,54.14,71.01c11.38-3.5,23.15-8.1,36.42-14.38,91.01-43.02,163.06-119,200.72-212.35,99.69-247.08-5.58-474.53-202.84-582.83ZM62.14,505.82c-50.33-33.69-30.24-169.77,29.41-182.16,21.2-4.4,39.96,15.47,45.43,34.16,10.79,36.87,4.51,95.38-12.36,130.1-11.22,23.09-40.63,32.52-62.48,17.9ZM255.64,641.64c-4.65,22.58-33.3,39.98-55.42,31.33-18.45-7.22-24.48-24.93-35.55-33.78-11.22-8.98-38.78,5.16-54.83-17.1-14.96-20.73,5.9-68.48,18.2-87.87,12.62-19.91,49.86-55.11,72.62-61.12,12.36-3.27,17.27,2.06,22.93,12.55,12.65,50.14,43.14,102.23,32.06,155.99Z"/>
+      <path d="M399.87,465.09c3.15-4.53,6.29-9.07,9.44-13.6-3.94-8.99-7.87-17.98-11.81-26.96.09-.46.28-1.06.74-1.58,2.83-3.14,12.33,1,16.72,3.2,14.8,7.42,23.03,26.75,18.29,42.49-1.25,4.15-4.52,8.22-5.29,11.02-1.28,4.62,23.42,51.88,25.13,60.81,11.55,5.53,21.17,7.47,28.28,19.61,20.48,34.96-21.38,73.48-54.94,48.52-17.33-12.89-17.19-34.77-7.92-52.61l-25.07-58.73c-1.53-2.94-5.19-1.88-8.08-3.03-22.57-8.94-32.62-33.6-20.01-55.04.74-1.27,2.59-4.22,4.9-4.12.53.02.96.2,1.23.35,4,9.08,8,18.17,12,27.25,5.46.81,10.92,1.62,16.38,2.43ZM442.24,560.76c-3.79,4.88-7.58,9.75-11.38,14.63,2.25,6.31,4.5,12.61,6.74,18.92,6.25.79,12.5,1.59,18.75,2.38,3.85-5.83,7.71-11.65,11.56-17.48-2.33-5.04-4.67-10.08-7-15.11-6.23-1.11-12.46-2.23-18.69-3.34Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- VIEW: Login                                                              -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div id="view-login" class="view active">
+
+  <div class="login-wrap">
+    <!-- Logo -->
+    <div class="login-logo">
+      <svg class="login-lighthouse" viewBox="0 0 60 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <use href="#icon-lighthouse"/>
+      </svg>
+      <div class="login-wordmark">
+        <span class="w-node">GO</span><span class="w-beacon">BEACON</span>
+      </div>
+      <div class="login-tagline">Command &amp; Control</div>
+    </div>
+
+    <!-- Auth card -->
+    <div class="login-card">
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" placeholder="operator@domain.com" autocomplete="off">
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" placeholder="••••••••">
+      <button id="login-btn" class="btn-primary">ACCESS</button>
+      <p id="login-error" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- NUL4UX watermark corner -->
+  <div class="login-nul4ux" title="NUL4UX">
+    <svg viewBox="0 0 908.87 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <use href="#icon-nul4ux"/>
+    </svg>
+    <span>NUL4UX</span>
+  </div>
+
+</div><!-- /view-login -->
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- VIEW: Main                                                               -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div id="view-main" class="view">
+
+  <!-- ── Topbar ────────────────────────────────────────────────────────── -->
+  <header class="topbar">
+
+    <!-- Hamburger (visible only in responsive mode) -->
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Logo (aligns with sidebar width) -->
+    <div class="topbar-logo">
+      <svg class="topbar-lighthouse" viewBox="0 0 60 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <use href="#icon-lighthouse"/>
+      </svg>
+      <span class="topbar-wordmark">
+        <span class="w-node">GO</span><span class="w-beacon">BEACON</span>
+      </span>
+    </div>
+
+    <!-- Navigation tabs -->
+    <nav class="topbar-nav">
+      <button class="nav-btn active" id="nav-console" onclick="switchSection('console')">
+        <span class="nav-icon">◈</span>
+        <span class="nav-label">CONSOLE</span>
+      </button>
+      <button class="nav-btn" id="nav-settings" onclick="switchSection('settings')">
+        <span class="nav-icon">⚙</span>
+        <span class="nav-label">SETTINGS</span>
+      </button>
+    </nav>
+
+    <!-- Right side: NUL4UX badge + user + logout -->
+    <div class="topbar-right">
+      <span id="user-email" class="user-email"></span>
+      <button id="logout-btn" class="btn-ghost">LOGOUT</button>
+    </div>
+  </header>
+
+  <!-- Overlay to close sidebar on mobile when clicking outside -->
+  <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <!-- ── SECTION: Console ──────────────────────────────────────────────── -->
+  <div id="section-console" class="workspace">
+
+    <!-- Agent list sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-hd">
+        <span class="sidebar-hd-title">AGENTS</span>
+        <span id="agent-count" class="badge">0</span>
+      </div>
+      <div class="agent-list-wrap">
+        <div id="agent-list"></div>
+      </div>
+    </aside>
+
+    <!-- Main console area -->
+    <main class="console">
+
+      <!-- Empty state -->
+      <div id="no-selection" class="no-selection">
+        <svg viewBox="0 0 60 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <use href="#icon-lighthouse"/>
+        </svg>
+        <p>Select an agent to begin</p>
+      </div>
+
+      <!-- Agent detail panel (hidden until selection) -->
+      <div id="agent-panel" class="agent-panel hidden">
+
+        <!-- Agent info + pending banner (rendered by app.js) -->
+        <div id="agent-info" class="agent-info"></div>
+
+        <div class="section-title">COMMANDS</div>
+        <div id="command-grid" class="command-grid"></div>
+
+        <!-- ── Remote Shell Terminal ─────────────────────────────────────── -->
+        <div id="shell-panel" class="shell-panel hidden">
+          <div class="shell-header">
+            <span class="shell-title">⟩_ REMOTE SHELL</span>
+            <span id="shell-badge" class="shell-badge">CMD</span>
+            <span id="shell-cwd-display" class="shell-cwd"></span>
+            <button class="btn-sm btn-danger" onclick="closeShell()">✕ CLOSE SHELL</button>
+          </div>
+          <div id="shell-output" class="shell-output"></div>
+          <div class="shell-input-row">
+            <span id="shell-prompt-text" class="shell-prompt">C:\&gt;</span>
+            <input id="shell-input" class="shell-input" type="text"
+                   autocomplete="off" spellcheck="false" placeholder="type a command…">
+          </div>
+        </div>
+
+        <div class="section-title history-title">
+          HISTORY
+          <span id="history-count" class="badge">0</span>
+          <button class="btn-sm btn-danger" onclick="clearHistory()">CLEAR ALL</button>
+        </div>
+        <div id="history-table" class="history-table"></div>
+
+      </div><!-- /agent-panel -->
+    </main>
+  </div><!-- /section-console -->
+
+
+  <!-- ── SECTION: Settings ──────────────────────────────────────────────── -->
+  <div id="section-settings" class="settings-layout hidden">
+    <div class="settings-panel">
+
+      <div class="settings-header">
+        <span class="settings-title">⚙ UPDATE REPOSITORY</span>
+        <p class="settings-desc">
+          Stored in Firestore under <code>config/version</code>. When the <strong>UPDATE</strong>
+          command is sent, the receiver downloads the new <code>wininit.exe</code> directly,
+          replaces itself, and restarts. No version comparison — update fires on demand.
+        </p>
+      </div>
+
+      <div class="settings-form">
+        <div class="setting-row">
+          <label for="cfg-url">Release EXE URL</label>
+          <span class="setting-hint">Direct link to the compiled <code>wininit.exe</code> (e.g., a GitHub Release asset). Must be publicly accessible.</span>
+          <input id="cfg-url" type="url" placeholder="https://github.com/user/repo/releases/download/v1.1.0/wininit.exe" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="setting-row">
+          <label for="cfg-changelog">Changelog <span class="optional">(optional)</span></label>
+          <span class="setting-hint">Release notes for reference — not sent to receivers.</span>
+          <textarea id="cfg-changelog" rows="4" placeholder="- Fixed heartbeat timing&#10;- Added new command"></textarea>
+        </div>
+        <div class="setting-actions">
+          <button class="btn-primary" onclick="saveSettings()">SAVE</button>
+          <button class="btn-ghost"   onclick="loadSettings()">RELOAD</button>
+          <span id="settings-status" class="settings-status"></span>
+        </div>
+      </div>
+
+      <div class="settings-info-box">
+        <div class="sib-title">HOW TO PUBLISH A NEW RELEASE</div>
+        <ol>
+          <li>Run <code>cd receiver &amp;&amp; build.bat</code> → produces <code>wininit.exe</code></li>
+          <li>Upload <code>wininit.exe</code> as a GitHub Release asset and copy the direct download URL</li>
+          <li>Paste the URL above and click <strong>SAVE</strong></li>
+          <li>Go to <strong>CONSOLE</strong> → select agent → click <strong>⬆ UPDATE RECEIVER</strong></li>
+        </ol>
+      </div>
+
+    </div>
+  </div><!-- /section-settings -->
+
+</div><!-- /view-main -->
+
+<!-- ── Modal: Command parameters ─────────────────────────────────────────── -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <span id="modal-title"></span>
+      <button id="modal-close">✕</button>
+    </div>
+    <div id="modal-fields" class="modal-fields"></div>
+    <div class="modal-footer">
+      <button id="modal-cancel">CANCEL</button>
+      <button id="modal-send" class="btn-primary">SEND</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
